@@ -3,6 +3,8 @@
 
   <fields>
     <field name="asset.fullpath" type="string" indexed="true" stored="true" required="true" multiValued="false" docValues="true" />
+    <field name="id" type="string" indexed="true" stored="true" multiValued="false" docValues="true" />
+    <field name="storage_sequence" type="plong" indexed="true" stored="true" docValues="true" />
 
     <field name="file.connector" type="string" indexed="true" stored="false" docValues="true" />
     <field name="file.type" type="string" indexed="true" stored="true" docValues="true" />
@@ -66,7 +68,7 @@
       </analyzer>
     </fieldType>
 
-    <fieldtype name="ignored" stored="false" indexed="false" multiValued="true" class="solr.StrField" />
+    <fieldType name="ignored" class="solr.StrField" indexed="false" stored="false" docValues="false" multiValued="true" />
 
   </types>
 
