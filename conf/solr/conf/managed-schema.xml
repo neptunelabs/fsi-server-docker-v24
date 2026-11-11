@@ -3,7 +3,6 @@
 
   <fields>
     <field name="asset.fullpath" type="string" indexed="true" stored="true" required="true" multiValued="false" docValues="true" />
-    <field name="id" type="string" indexed="true" stored="true" multiValued="false" docValues="true" />
     <field name="storage_sequence" type="plong" indexed="true" stored="true" docValues="true" />
 
     <field name="file.connector" type="string" indexed="true" stored="false" docValues="true" />
