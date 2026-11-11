@@ -6,3 +6,5 @@ group:
   permissionSet: "administrator"
   user:
   - value: "admin"
+- name: "users"
+  permissionSet: "users"
