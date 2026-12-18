@@ -37,10 +37,13 @@ services:
         limits:
           memory: ${FSI_MEM_LIMIT:-4G}
     ulimits:
-      nproc: 65535
       nofile:
-        soft: 20000
-        hard: 40000
+        soft: 131072
+        hard: 131072
+      nproc: 65535
+      memlock:
+        soft: -1
+        hard: -1
     stop_grace_period: 1m
 
   solr-10:
@@ -64,8 +67,12 @@ services:
           memory: ${SOLR_MEM_LIMIT:-2G}
     ulimits:
       nofile:
-        soft: 65536
-        hard: 65536
+        soft: 131072
+        hard: 131072
+      nproc: 65535
+      memlock:
+        soft: -1
+        hard: -1
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8983/solr/admin/info/system || exit 1"]
       interval: 30s
@@ -90,6 +97,10 @@ services:
       - "80:80"
       - "443:443"
       - "443:443/udp"
+    ulimits:
+      nofile:
+        soft: 1048576
+        hard: 1048576
     depends_on:
       fsi-server-24:
         condition: service_started
